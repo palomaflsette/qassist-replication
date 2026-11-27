@@ -1,15 +1,15 @@
-# Prompt único, zero-shot (proposta v1, a fechar entre Paloma e Edson)
+# Single zero-shot prompt, v1 (proposal, not yet agreed between Paloma and Edson)
 #
-# Regras combinadas com a Profa. Juliana em 13/11:
-#   - o mesmo texto em todas as condições e perguntas; só o bloco {context} muda
-#   - pedir a resposta como o trecho mais curto, para não prejudicar as métricas originais
-#   - temperatura 0, modelo e data registrados em cada rodada
+# Agreed with Prof. Juliana on 13 Nov:
+#   - same text in every condition and for every question; only {context} changes
+#   - ask for the shortest span, so the paper's metrics still apply
+#   - temperature 0, model name and date recorded for each run
 #
-# Valores de {context} por condição:
-#   sem_contexto      -> (no context provided)
-#   documento_inteiro -> todas as passagens do documento da pergunta, na ordem original
-#   rag_top3          -> as 3 passagens do reordenador (BM25 + cross-encoder), separadas por linha em branco
-#   + base externa    -> as mesmas condições, com o artigo da Wikipédia acrescentado ao contexto
+# Value of {context} per condition:
+#   no_context      -> (no context provided)
+#   whole_document  -> every passage of the question's document, in the original order
+#   rag_top3        -> the reranker's 3 passages, separated by a blank line
+#   external base   -> the same conditions, with the Wikipedia article added to the context
 
 [system]
 You answer questions about software requirements documents.

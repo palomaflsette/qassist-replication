@@ -1,9 +1,10 @@
-# dados grandes (ver data/README.md)
+# large data files, see data/README.md
 data/*.json
+data/*.jsonl
 data/*.obj
 data/*.parquet
 data/*.zip
-# chaves e ambiente
+
 .env
 *.key
 __pycache__/

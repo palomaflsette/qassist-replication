@@ -1,10 +1,10 @@
-# Dados
+# Data
 
-- `REQuestACSV.csv`: o REQuestA em CSV (separador `;`, codificação cp1252), com 387 pares de pergunta e resposta. Colunas: `Id`, `Source`, `Text Passage`, `Question`, `Answer`. Em `Source`, "SRS" marca as 189 perguntas de documentos de requisitos; Aerospace, Defence e Security marcam as 198 perguntas da Wikipédia.
+`REQuestACSV.csv` is REQuestA as a CSV file (separator `;`, encoding cp1252), with 387 question and answer pairs. Its columns are `Id`, `Source`, `Text Passage`, `Question` and `Answer`. In `Source`, "SRS" marks the 189 questions taken from requirements documents. Aerospace, Defence and Security mark the 198 questions taken from Wikipedia.
 
-Arquivos grandes, que não entram no repositório:
+Large files that are not in the repository:
 
-- `GTv6.obj` e `dexV2.zip`: dados originais dos autores, em https://github.com/ezzini/QAssist. São pickles do pandas 1.3.5 (Python 3.7/3.8).
-- `GTv6.parquet.as.json` e `dexV2.parquet.as.json`: as conversões feitas pelo Edson, na pasta "QAssist Replication" do Drive.
+- `GTv6.obj` and `dexV2.zip` are the authors' original data, at https://github.com/ezzini/QAssist. They are pandas 1.3.5 pickles (Python 3.7 or 3.8).
+- `GTv6.parquet.as.json` and `dexV2.parquet.as.json` are Edson's conversions, in the "QAssist Replication" folder on Drive. Each line is one JSON record.
 
-O `GTv6` é o arquivo que tem o documento de cada pergunta (`Doc`) e todas as passagens do documento (`CS`). O CSV não tem essa informação.
+`GTv6` is the file that has the document of each question (`Doc`) and every passage of that document (`CS`). The CSV does not carry this.

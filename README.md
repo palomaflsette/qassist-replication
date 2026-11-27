@@ -1,47 +1,49 @@
-# Replicação do QAssist (INF2005, PUC-Rio, 2026.2)
+# QAssist replication
 
-Edson Moraes e Paloma Sette. Disciplina INF2005 (AI for Software Engineering), Profa. Juliana.
+Course project for INF2005 (AI for Software Engineering) at PUC-Rio, 2026.2, by Edson Moraes and Paloma Sette.
 
-Estudo original: Ezzini, Abualhaija, Arora e Sabetzadeh. *AI-based Question Answering Assistance for Analyzing Natural-language Requirements*. ICSE 2023. Artefato dos autores: https://github.com/ezzini/QAssist (licença MIT).
+We replicate *AI-based Question Answering Assistance for Analyzing Natural-language Requirements* (Ezzini, Abualhaija, Arora and Sabetzadeh, ICSE 2023). The authors' artifact is at https://github.com/ezzini/QAssist, under the MIT license.
 
-## O que estamos replicando
+## What changes in the replication
 
-O QAssist responde perguntas sobre documentos de requisitos em duas partes: um buscador escolhe as passagens mais relevantes e um leitor (ALBERT) grifa a resposta dentro delas. A replicação troca o leitor por um LLM e faz duas perguntas:
+QAssist answers questions about requirements documents in two steps. A retriever picks the most relevant passages, then a reader model (ALBERT) highlights the answer inside them. We replace the reader with an LLM and ask two questions:
 
-- **RQ1.** Em que medida LLM + RAG (as 3 passagens do reordenador) melhora a qualidade da resposta em relação ao LLM com o documento inteiro no prompt?
-- **RQ2.** Qual a relação custo-benefício das duas formas (tokens, latência, custo por resposta correta)?
+- **RQ1.** How much does LLM + RAG (the top 3 passages from the reranker) improve answer quality over an LLM that receives the whole document in the prompt?
+- **RQ2.** What does each option cost in tokens, latency and cost per correct answer?
 
-O plano completo está em [docs/plano_de_replicacao.md](docs/plano_de_replicacao.md).
+The full plan is in [docs/replication_plan.md](docs/replication_plan.md).
 
-## Situação em 27/11/2026
+## Status on 27 Nov 2026
 
-| Condição | Situação |
+| Condition | Status |
 |---|---|
-| LLM sem contexto (teste de contaminação) | Rodada nas 387 perguntas. Ver [results/etapa1_sem_contexto](results/etapa1_sem_contexto/README.md) |
-| LLM com o documento inteiro | A fazer |
-| LLM + RAG (top-3 do reordenador) | A fazer |
-| Com e sem a base externa (Wikipédia) | A fazer |
-| ALBERT no mesmo top-3 (referência) | A fazer |
-| Juiz (LLM-as-a-judge) e kappa | Notebook escrito, falta rubrica final e rotulagem |
+| LLM with no context (contamination check) | Run on all 387 questions. See [results/stage1_no_context](results/stage1_no_context/README.md) |
+| LLM with the whole document | To do |
+| LLM + RAG (reranker top 3) | To do |
+| With and without the external knowledge base (Wikipedia) | To do |
+| ALBERT on the same top 3 (reference) | To do |
+| LLM judge and Cohen's kappa | Notebook written. Final rubric and human labels missing |
 
-A lista do que falta, com responsáveis, está em [docs/pendencias.md](docs/pendencias.md).
+What is still missing, and who is doing what, is in [docs/open_tasks.md](docs/open_tasks.md).
 
-## Estrutura
+## Layout
 
 ```
-data/        dados de entrada (REQuestA) e instruções para os arquivos grandes
-docs/        plano, pendências e diferenças entre artigo e artefato
-notebooks/   notebooks do Colab (os do Edson estão em notebooks/edson)
-prompts/     prompt único, versionado
-results/     saídas das rodadas, uma pasta por condição
-src/         código compartilhado (por enquanto, as métricas)
+data/        input data (REQuestA) and notes on the large files
+docs/        plan, open tasks, and differences between the paper and its artifact
+notebooks/   Colab notebooks
+prompts/     the single prompt, versioned
+results/     one folder per run
+src/         shared code (only the metrics so far)
 ```
 
-## Como rodar o que já existe
+## Running what exists
 
 ```
 pip install -r requirements.txt
-python src/metrics.py results/etapa1_sem_contexto/evaluation_pairs.csv
+python src/metrics.py results/stage1_no_context/evaluation_pairs.csv
 ```
 
-Os notebooks em `notebooks/edson` rodam no Google Colab e precisam da chave `GEMINI_API_KEY` nos Secrets do Colab. Nenhuma chave fica no repositório.
+The notebooks were written by Edson and run on Google Colab. They read the Gemini key from the Colab secret `GEMINI_API_KEY`. No key is stored in this repository.
+
+Their text and variable names were translated to English on 27 Nov. The logic and the generation prompts are the same as before. The translated versions were checked locally with a fake Gemini client and still need a first run on Colab.
