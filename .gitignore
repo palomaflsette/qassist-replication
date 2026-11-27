@@ -1,0 +1,11 @@
+# dados grandes (ver data/README.md)
+data/*.json
+data/*.obj
+data/*.parquet
+data/*.zip
+# chaves e ambiente
+.env
+*.key
+__pycache__/
+.ipynb_checkpoints/
+.venv/

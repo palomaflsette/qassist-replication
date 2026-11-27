@@ -1,0 +1,27 @@
+# Prompt único, zero-shot (proposta v1, a fechar entre Paloma e Edson)
+#
+# Regras combinadas com a Profa. Juliana em 13/11:
+#   - o mesmo texto em todas as condições e perguntas; só o bloco {context} muda
+#   - pedir a resposta como o trecho mais curto, para não prejudicar as métricas originais
+#   - temperatura 0, modelo e data registrados em cada rodada
+#
+# Valores de {context} por condição:
+#   sem_contexto      -> (no context provided)
+#   documento_inteiro -> todas as passagens do documento da pergunta, na ordem original
+#   rag_top3          -> as 3 passagens do reordenador (BM25 + cross-encoder), separadas por linha em branco
+#   + base externa    -> as mesmas condições, com o artigo da Wikipédia acrescentado ao contexto
+
+[system]
+You answer questions about software requirements documents.
+
+[user]
+Answer the question. If a context is given below, base your answer on it.
+Reply with the shortest text span that answers the question, copied verbatim from the context whenever possible.
+Do not explain and do not add any other text.
+
+Context:
+{context}
+
+Question: {question}
+
+Answer:
