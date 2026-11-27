@@ -18,8 +18,8 @@ The full plan is in [docs/replication_plan.md](docs/replication_plan.md).
 | Condition | Status |
 |---|---|
 | LLM with no context (contamination check) | Run on all 387 questions. See [results/stage1_no_context](results/stage1_no_context/README.md) |
-| LLM with the whole document | To do |
-| LLM + RAG (reranker top 3) | To do |
+| LLM with the whole document | Context ready for all 387 questions. Generation to do |
+| LLM + RAG (reranker top 3) | Context ready for all 387 questions. Generation to do |
 | With and without the external knowledge base (Wikipedia) | To do |
 | ALBERT on the same top 3 (reference) | To do |
 | LLM judge and Cohen's kappa | Notebook written. Final rubric and human labels missing |
