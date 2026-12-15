@@ -1,0 +1,7 @@
+condition,n,exact_pct,f1_pct,contained_pct,judge_fully_pct,judge_fully_or_partially_pct,f1_at_least_0_5_pct,judge_truncated,prompt_tokens_mean,output_tokens_mean,latency_median_s,usd_per_1k_answers,usd_per_1k_correct_judge_fully,usd_per_1k_correct_judge_fully_or_partially,usd_per_1k_correct_f1_0_5
+C0_no_context,220,1.364,23.2,2.727,9.091,32.273,11.818,0,162.541,18.668,0.496,0.069,0.755,0.213,0.581
+C0_no_context_first_prompt,387,0.517,23.266,6.977,9.044,35.917,9.302,0,,,,,,,
+C1_rerank_top3,387,20.155,62.415,32.041,80.879,90.956,68.217,0,724.054,16.057,0.583,0.205,0.254,0.225,0.301
+C2_whole_document,387,20.155,62.956,34.625,82.429,91.731,67.442,0,12188.597,20.744,0.809,3.078,3.734,3.356,4.564
+C3_bm25_top10,387,12.145,55.916,35.142,73.127,88.889,58.398,0,,,,,,,
+C4_whole_corpus,387,12.92,55.726,46.77,74.677,90.181,58.14,3,,,,,,,
